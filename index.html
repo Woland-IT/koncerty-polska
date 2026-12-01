@@ -59,6 +59,7 @@
     a:visited { color: #5a2d7a; }
     footer { margin-top: 2.5rem; color: #444; font-size: 0.9rem; }
     footer p { margin: 0.4rem 0 0; }
+    td[data-label="Link"] a { font-size: 0.9rem; }
     @media (max-width: 640px) {
       thead { display: none; }
       table, tbody, tr, td { display: block; width: 100%; }
@@ -74,7 +75,7 @@
     <p class="meta" id="meta">Wczytuję listę koncertów…</p>
     <div id="app"></div>
     <footer>
-      <p>Lista na podstawie publicznych danych Songkick. Zakładki: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin.</p>
+      <p id="sources">Lista na podstawie publicznych danych Songkick i KupBilecik. Zakładki: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin.</p>
       <p>Godziny, miejsca i składy mogą się zmienić — sprawdź stronę wydarzenia przed wyjściem.</p>
     </footer>
   </main>
@@ -143,8 +144,9 @@
         }
         const venue = displayVenue(event, city.id);
         const url = event.url || "";
+        const source = event.source || "link";
         const link = url
-          ? "<a href=\"" + escapeHtml(url) + "\">Songkick</a>"
+          ? "<a href=\"" + escapeHtml(url) + "\">" + escapeHtml(source) + "</a>"
           : "";
         current.rows.push(
           "<tr>" +
@@ -184,10 +186,17 @@
       const range = data.date_from && data.date_to
         ? formatDateShort(data.date_from) + " – " + formatDateShort(data.date_to)
         : "";
+      const sources = (data.sources_used || []).join(" i ");
       document.getElementById("meta").textContent =
         "Ostatnia aktualizacja: " + (updated ? formatDateShort(updated) : "nieznana") +
         " · " + pluralKoncerty(total) + " w " + cities.length + " miastach" +
-        (range ? " · " + range : "");
+        (range ? " · " + range : "") +
+        (sources ? " · źródła: " + sources : "");
+      const sourcesEl = document.getElementById("sources");
+      if (sourcesEl && sources) {
+        sourcesEl.textContent = "Lista na podstawie publicznych danych: " + sources +
+          ". Zakładki: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin.";
+      }
 
       const tabs = document.createElement("div");
       tabs.className = "tablist";

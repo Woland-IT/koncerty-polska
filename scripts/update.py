@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Pobiera nadchodzące koncerty w największych miastach Polski.
 
-Źródło: publiczne strony miesięczne Songkick (JSON-LD schema.org/MusicEvent),
-bez płatnego API. Tylko biblioteka standardowa Pythona 3.
+Źródła (bez płatnego API, tylko biblioteka standardowa Pythona 3):
+  - publiczne strony miesięczne Songkick (JSON-LD schema.org/MusicEvent)
+  - publiczne listy koncertów KupBilecik (JSON-LD schema.org/MusicEvent)
 
 Użycie (z katalogu repozytorium albo dowolnego miejsca):
 
@@ -12,8 +13,8 @@ Zapisuje:
     data/concerts.json
     data/concerts.csv
 
-Jeśli pobranie jednego miasta się nie uda, skrypt zachowuje jego poprzednią
-listę z data/concerts.json (bez wydarzeń z przeszłości) i idzie dalej.
+Jeśli pobranie jednego źródła albo miasta się nie uda, skrypt zachowuje
+poprzednie dane z tego źródła (bez wydarzeń z przeszłości) i idzie dalej.
 
 Uwaga: Songkick często odpowiada HTTP 406 na zwykłe żądania curl; ten skrypt
 używa urllib z nagłówkami przeglądarki i robi krótką przerwę między pobraniami.
@@ -26,7 +27,9 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -42,6 +45,7 @@ TZ = ZoneInfo("Europe/Warsaw")
 MONTHS_AHEAD = 3  # bieżący miesiąc + 3 kolejne
 REQUEST_DELAY_SEC = 0.75
 REQUEST_RETRIES = 2
+KUPBILECIK_MAX_PAGES = 40
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -96,12 +100,14 @@ CITIES: list[dict[str, Any]] = [
         "id": "warszawa",
         "name": "Warszawa",
         "metros": [{"id": 31787, "slug": "poland-warsaw"}],
+        "kupbilecik": [{"id": 3, "slug": "warszawa"}],
         "localities": {"warsaw": "Warszawa", "warszawa": "Warszawa"},
     },
     {
         "id": "krakow",
         "name": "Kraków",
         "metros": [{"id": 34786, "slug": "poland-krakow"}],
+        "kupbilecik": [{"id": 2, "slug": "krakow"}],
         "localities": {
             "krakow": "Kraków",
             "kraków": "Kraków",
@@ -112,18 +118,21 @@ CITIES: list[dict[str, Any]] = [
         "id": "wroclaw",
         "name": "Wrocław",
         "metros": [{"id": 53772, "slug": "poland-wroclaw"}],
+        "kupbilecik": [{"id": 78, "slug": "wroclaw"}],
         "localities": {"wroclaw": "Wrocław", "wrocław": "Wrocław"},
     },
     {
         "id": "lodz",
         "name": "Łódź",
         "metros": [{"id": 54715, "slug": "poland-lodz"}],
+        "kupbilecik": [{"id": 9, "slug": "lodz"}],
         "localities": {"lodz": "Łódź", "łódź": "Łódź"},
     },
     {
         "id": "poznan",
         "name": "Poznań",
         "metros": [{"id": 31765, "slug": "poland-poznan"}],
+        "kupbilecik": [{"id": 27, "slug": "poznan"}],
         "localities": {"poznan": "Poznań", "poznań": "Poznań"},
     },
     {
@@ -132,6 +141,11 @@ CITIES: list[dict[str, Any]] = [
         "metros": [
             {"id": 31736, "slug": "poland-gdansk"},
             {"id": 31737, "slug": "poland-gdynia"},
+        ],
+        "kupbilecik": [
+            {"id": 55, "slug": "gdansk"},
+            {"id": 113, "slug": "gdynia"},
+            {"id": 64, "slug": "sopot"},
         ],
         "localities": {
             "gdansk": "Gdańsk",
@@ -144,12 +158,14 @@ CITIES: list[dict[str, Any]] = [
         "id": "katowice",
         "name": "Katowice",
         "metros": [{"id": 31745, "slug": "poland-katowice"}],
+        "kupbilecik": [{"id": 61, "slug": "katowice"}],
         "localities": {"katowice": "Katowice"},
     },
     {
         "id": "szczecin",
         "name": "Szczecin",
         "metros": [{"id": 31779, "slug": "poland-szczecin"}],
+        "kupbilecik": [{"id": 10, "slug": "szczecin"}],
         "localities": {"szczecin": "Szczecin"},
     },
 ]
@@ -165,6 +181,22 @@ CSV_FIELDS = [
     "url",
     "genre",
 ]
+
+VENUE_STOPWORDS = {
+    "klub",
+    "club",
+    "sala",
+    "hall",
+    "centrum",
+    "concert",
+    "koncertowa",
+    "koncertowe",
+    "muzyczny",
+    "muzyczne",
+    "muzyczna",
+    "arena",
+    "hala",
+}
 
 
 def city_by_id(city_id: str) -> dict[str, Any]:
@@ -202,6 +234,20 @@ def metro_url(metro: dict[str, Any]) -> str:
     return f"https://www.songkick.com/metro-areas/{metro['id']}-{metro['slug']}"
 
 
+def kupbilecik_concerts_url(
+    city_id: int, page: int, start: date, end: date
+) -> str:
+    query = {
+        "qc": str(city_id),
+        "qcd": "1",
+        "qds": start.isoformat(),
+        "qde": end.isoformat(),
+    }
+    if page > 1:
+        query["page"] = str(page)
+    return "https://www.kupbilecik.pl/pl/concerts?" + urllib.parse.urlencode(query)
+
+
 _last_request_at = 0.0
 
 
@@ -231,31 +277,68 @@ def fetch_url(url: str, timeout: int = 30) -> str:
             _last_request_at = time.monotonic()
             last_error = exc
             print(
-                f"  próba {attempt}/{REQUEST_RETRIES} nieudana dla {url}: {exc}",
+                f"Ostrzeżenie: {url} próba {attempt}/{REQUEST_RETRIES} nieudana ({exc})",
                 file=sys.stderr,
             )
-            time.sleep(REQUEST_DELAY_SEC * attempt)
+            if attempt < REQUEST_RETRIES:
+                time.sleep(1.5 * attempt)
     assert last_error is not None
     raise last_error
 
 
-def extract_music_events(page_html: str) -> list[dict[str, Any]]:
+def parse_json_ld_blocks(page_html: str) -> list[Any]:
     blocks = re.findall(
-        r'<script type="application/ld\+json">(.*?)</script>',
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
         page_html,
-        flags=re.S,
+        flags=re.I | re.S,
     )
-    events: list[dict[str, Any]] = []
+    out: list[Any] = []
     for block in blocks:
         try:
-            data = json.loads(block)
+            out.append(json.loads(block))
         except json.JSONDecodeError:
             continue
-        items = data if isinstance(data, list) else [data]
-        for item in items:
-            if isinstance(item, dict) and item.get("@type") == "MusicEvent":
-                events.append(item)
+    return out
+
+
+def _as_types(value: Any) -> list[str]:
+    if isinstance(value, list):
+        return [str(item) for item in value]
+    if value is None:
+        return []
+    return [str(value)]
+
+
+def extract_music_events(page_html: str) -> list[dict[str, Any]]:
+    """Wydarzenia MusicEvent z JSON-LD, także zagnieżdżone w @graph / ItemList."""
+    events: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def walk(obj: Any) -> None:
+        if isinstance(obj, list):
+            for item in obj:
+                walk(item)
+            return
+        if not isinstance(obj, dict):
+            return
+        types = _as_types(obj.get("@type"))
+        if "MusicEvent" in types:
+            key = str(obj.get("@id") or obj.get("url") or id(obj))
+            if key not in seen_ids:
+                seen_ids.add(key)
+                events.append(obj)
+        for value in obj.values():
+            if isinstance(value, (dict, list)):
+                walk(value)
+
+    for data in parse_json_ld_blocks(page_html):
+        walk(data)
     return events
+
+
+def pagination_last_page(page_html: str) -> int:
+    pages = [int(num) for num in re.findall(r"[?&]page=(\d+)", page_html)]
+    return max(pages) if pages else 1
 
 
 def clean_url(url: str | None) -> str:
@@ -319,15 +402,22 @@ def locality_raw(location: dict[str, Any] | None) -> str:
     return ""
 
 
+def performer_list(event: dict[str, Any]) -> list[dict[str, Any]]:
+    raw = event.get("performer") or []
+    if isinstance(raw, dict):
+        return [raw]
+    if isinstance(raw, list):
+        return [item for item in raw if isinstance(item, dict)]
+    return []
+
+
 def artist_name(event: dict[str, Any]) -> str:
     raw_name = (event.get("name") or "").strip()
     title = raw_name.rsplit(" @ ", 1)[0].strip() if " @ " in raw_name else raw_name
 
     performers: list[str] = []
     seen: set[str] = set()
-    for performer in event.get("performer") or []:
-        if not isinstance(performer, dict):
-            continue
+    for performer in performer_list(event):
         name = (performer.get("name") or "").strip()
         key = name.lower()
         if not name or key in PROMOTERS or key in seen:
@@ -351,9 +441,7 @@ def artist_name(event: dict[str, Any]) -> str:
 def genres_of(event: dict[str, Any]) -> str | None:
     found: list[str] = []
     seen: set[str] = set()
-    for performer in event.get("performer") or []:
-        if not isinstance(performer, dict):
-            continue
+    for performer in performer_list(event):
         for genre in performer.get("genre") or []:
             if not isinstance(genre, str):
                 continue
@@ -377,18 +465,19 @@ def is_excluded_venue(venue: str) -> bool:
 def is_comedy_show(raw: dict[str, Any], artist: str) -> bool:
     """Pomija typowe występy stand-up / comedy, nie koncerty."""
     names: list[str] = []
-    for performer in raw.get("performer") or []:
-        if isinstance(performer, dict):
-            name = (performer.get("name") or "").strip()
-            if name and name.lower() not in PROMOTERS:
-                names.append(name)
+    for performer in performer_list(raw):
+        name = (performer.get("name") or "").strip()
+        if name and name.lower() not in PROMOTERS:
+            names.append(name)
     if names and all(
         "comedy" in name.lower() or name.lower() in {"red mic", "red mic comedy"}
         for name in names
     ):
         return True
-    combined = artist.lower()
+    combined = f"{artist} {raw.get('name') or ''}".lower()
     if "comedy" in combined and "red mic" in combined:
+        return True
+    if re.search(r"\bstand[\s-]?up\b|\bkabaret\b", combined):
         return True
     return False
 
@@ -399,7 +488,9 @@ def attach_city_id(event: dict[str, Any], city_id: str) -> dict[str, Any]:
     return out
 
 
-def normalize_event(raw: dict[str, Any], city_conf: dict[str, Any]) -> dict[str, Any] | None:
+def normalize_event(
+    raw: dict[str, Any], city_conf: dict[str, Any], source: str
+) -> dict[str, Any] | None:
     location = raw.get("location") if isinstance(raw.get("location"), dict) else {}
     city_src = locality_raw(location)
     canonical = city_conf["localities"].get(city_src.lower())
@@ -429,7 +520,7 @@ def normalize_event(raw: dict[str, Any], city_conf: dict[str, Any]) -> dict[str,
         "venue": venue,
         "city": canonical,
         "city_id": city_conf["id"],
-        "source": "Songkick",
+        "source": source,
         "url": url,
         "genre": genres_of(raw),
     }
@@ -440,6 +531,7 @@ def filter_and_dedupe(
     city_conf: dict[str, Any],
     start: date,
     end: date,
+    source: str,
 ) -> tuple[list[dict[str, Any]], int]:
     """Zwraca (wydarzenia, liczba odrzuconych spoza miasta)."""
     by_url: dict[str, dict[str, Any]] = {}
@@ -450,7 +542,7 @@ def filter_and_dedupe(
         if city_src and city_src.lower() not in city_conf["localities"]:
             rejected_outside += 1
             continue
-        event = normalize_event(raw, city_conf)
+        event = normalize_event(raw, city_conf, source)
         if not event:
             continue
         event_date = date.fromisoformat(event["date"])
@@ -463,7 +555,7 @@ def filter_and_dedupe(
     return events, rejected_outside
 
 
-def fetch_city(
+def fetch_songkick_city(
     city_conf: dict[str, Any], start: date, end: date
 ) -> tuple[list[dict[str, Any]], list[str], int]:
     notes: list[str] = []
@@ -492,14 +584,175 @@ def fetch_city(
         raise RuntimeError(
             f"Nie udało się pobrać żadnej strony Songkick dla {city_conf['name']}"
         )
-    events, rejected = filter_and_dedupe(collected, city_conf, start, end)
+    events, rejected = filter_and_dedupe(
+        collected, city_conf, start, end, "Songkick"
+    )
     if rejected:
-        notes.append(f"Odrzucono {rejected} wydarzeń spoza {city_conf['name']}")
+        notes.append(f"Songkick: odrzucono {rejected} wydarzeń spoza {city_conf['name']}")
     if failures:
         notes.append(
-            f"Częściowy pobór: nie udało się {failures} z {month_count} stron miesięcznych"
+            f"Songkick, częściowy pobór: nie udało się {failures} z {month_count} stron miesięcznych"
         )
     return events, notes, failures
+
+
+def fetch_kupbilecik_city(
+    city_conf: dict[str, Any], start: date, end: date
+) -> tuple[list[dict[str, Any]], list[str], int]:
+    notes: list[str] = []
+    collected: list[dict[str, Any]] = []
+    failures = 0
+    page_count = 0
+    sources = city_conf.get("kupbilecik") or []
+    if not sources:
+        return [], ["KupBilecik: brak identyfikatora miasta"], 0
+
+    for place in sources:
+        first_url = kupbilecik_concerts_url(place["id"], 1, start, end)
+        try:
+            first_page = fetch_url(first_url)
+        except Exception as exc:  # noqa: BLE001
+            failures += 1
+            page_count += 1
+            notes.append(f"KupBilecik {place['slug']}: błąd strony 1 ({exc})")
+            print(f"Ostrzeżenie: nie udało się pobrać {first_url} ({exc})", file=sys.stderr)
+            continue
+
+        last_page = min(pagination_last_page(first_page), KUPBILECIK_MAX_PAGES)
+        raw_first = extract_music_events(first_page)
+        notes.append(
+            f"KupBilecik {place['slug']}: {len(raw_first)} wydarzeń na stronie 1/{last_page}"
+        )
+        collected.extend(raw_first)
+        page_count += 1
+
+        for page_no in range(2, last_page + 1):
+            url = kupbilecik_concerts_url(place["id"], page_no, start, end)
+            try:
+                page = fetch_url(url)
+            except Exception as exc:  # noqa: BLE001
+                failures += 1
+                page_count += 1
+                notes.append(
+                    f"KupBilecik {place['slug']}: błąd strony {page_no} ({exc})"
+                )
+                print(f"Ostrzeżenie: nie udało się pobrać {url} ({exc})", file=sys.stderr)
+                continue
+            raw_events = extract_music_events(page)
+            page_count += 1
+            if not raw_events:
+                notes.append(
+                    f"KupBilecik {place['slug']}: strona {page_no} bez wydarzeń, przerywam"
+                )
+                break
+            collected.extend(raw_events)
+
+    if sources and failures and failures == page_count:
+        raise RuntimeError(
+            f"Nie udało się pobrać żadnej strony KupBilecik dla {city_conf['name']}"
+        )
+
+    events, rejected = filter_and_dedupe(
+        collected, city_conf, start, end, "KupBilecik"
+    )
+    notes.append(f"KupBilecik: {len(events)} koncertów po filtrze miasta")
+    if rejected:
+        notes.append(
+            f"KupBilecik: odrzucono {rejected} wydarzeń spoza {city_conf['name']}"
+        )
+    if failures:
+        notes.append(
+            f"KupBilecik, częściowy pobór: nie udało się {failures} z {page_count} stron"
+        )
+    return events, notes, failures
+
+
+def fold_text(value: str) -> str:
+    text = unicodedata.normalize("NFD", value or "")
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def artist_fold(name: str) -> str:
+    text = fold_text(name)
+    text = re.split(r"\b(?:tour|trasa)\b", text, maxsplit=1)[0].strip()
+    return text
+
+
+def venue_fold(name: str) -> str:
+    tokens = [
+        token
+        for token in fold_text(name).split()
+        if token not in VENUE_STOPWORDS
+    ]
+    return " ".join(tokens)
+
+
+def similar_text(left: str, right: str) -> bool:
+    if not left or not right:
+        return left == right
+    if left == right:
+        return True
+    if left in right or right in left:
+        return True
+    left_tokens = set(left.split())
+    right_tokens = set(right.split())
+    if not left_tokens or not right_tokens:
+        return False
+    return left_tokens <= right_tokens or right_tokens <= left_tokens
+
+
+def is_duplicate(event: dict[str, Any], other: dict[str, Any]) -> bool:
+    if event.get("date") != other.get("date"):
+        return False
+    return similar_text(
+        artist_fold(event.get("artist") or ""),
+        artist_fold(other.get("artist") or ""),
+    ) and similar_text(
+        venue_fold(event.get("venue") or ""),
+        venue_fold(other.get("venue") or ""),
+    )
+
+
+def merge_events(
+    primary: list[dict[str, Any]], secondary: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], int]:
+    """Dokłada wydarzenia z drugiego źródła, jeśli nie powtarzają tych z pierwszego."""
+    kept = list(primary)
+    by_date: dict[str, list[dict[str, Any]]] = {}
+    seen_urls: set[str] = set()
+    for event in kept:
+        by_date.setdefault(event["date"], []).append(event)
+        if event.get("url"):
+            seen_urls.add(event["url"])
+
+    duplicates = 0
+    for event in secondary:
+        url = event.get("url") or ""
+        if url and url in seen_urls:
+            duplicates += 1
+            continue
+        candidates = by_date.get(event["date"], [])
+        if any(is_duplicate(event, other) for other in candidates):
+            duplicates += 1
+            continue
+        kept.append(event)
+        by_date.setdefault(event["date"], []).append(event)
+        if url:
+            seen_urls.add(url)
+
+    kept.sort(
+        key=lambda e: (e["date"], e["time"] or "99:99", e["city"], e["artist"].lower())
+    )
+    return kept, duplicates
+
+
+def events_from_source(
+    events: list[dict[str, Any]], source: str
+) -> list[dict[str, Any]]:
+    return [event for event in events if (event.get("source") or "") == source]
 
 
 def drop_past_and_future(
@@ -592,6 +845,39 @@ def write_csv(events: list[dict[str, Any]]) -> None:
             writer.writerow(row)
 
 
+def source_counts(events: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for event in events:
+        source = event.get("source") or "nieznane"
+        counts[source] = counts.get(source, 0) + 1
+    return counts
+
+
+def fetch_source_or_previous(
+    label: str,
+    fetcher,
+    city: dict[str, Any],
+    start: date,
+    end: date,
+    previous_for_city: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[str], bool, bool, str | None]:
+    """Zwraca (wydarzenia, notatki, sukces, dane_z_poprzedniego_biegu, błąd)."""
+    try:
+        events, notes, failures = fetcher(city, start, end)
+        return events, notes, True, False, None
+    except Exception as exc:  # noqa: BLE001
+        old = events_from_source(previous_for_city, label)
+        note = f"{label}: odświeżenie nieudane ({exc})"
+        if old:
+            note += f", zostawiam {len(old)} wydarzeń z poprzedniej listy"
+        print(
+            f"Ostrzeżenie: nie udało się odświeżyć {label} dla {city['name']} ({exc}). "
+            f"Zostawiam poprzednią listę ({len(old)} wydarzeń).",
+            file=sys.stderr,
+        )
+        return old, [note], False, bool(old), str(exc)
+
+
 def main() -> int:
     generated = datetime.now(TZ)
     start = generated.date()
@@ -604,55 +890,73 @@ def main() -> int:
     by_city: dict[str, list[dict[str, Any]]] = {}
     city_meta: dict[str, dict[str, Any]] = {}
     any_success = False
+    sources_ok: set[str] = set()
+    total_duplicates = 0
 
     for city in CITIES:
         cid = city["id"]
         print(f"\n=== {city['name']} ===")
-        try:
-            events, notes, failures = fetch_city(city, start, end)
-        except Exception as exc:  # noqa: BLE001
-            old = previous_events_for_city(previous_events, city, start, end)
-            prev = previous_meta.get(cid) or {}
-            print(
-                f"Nie udało się odświeżyć {city['name']} ({exc}). "
-                f"Zostawiam poprzednią listę ({len(old)} wydarzeń).",
-                file=sys.stderr,
-            )
-            by_city[cid] = old
-            city_meta[cid] = {
-                "id": cid,
-                "name": city["name"],
-                "metro_ids": [m["id"] for m in city["metros"]],
-                "source_metros": [metro_url(m) for m in city["metros"]],
-                "updated_at": prev.get("updated_at"),
-                "ok": False,
-                "stale": True,
-                "error": str(exc),
-                "count": len(old),
-                "date_from": old[0]["date"] if old else None,
-                "date_to": old[-1]["date"] if old else None,
-                "notes": list(prev.get("notes") or []) + [f"Odświeżenie nieudane: {exc}"],
-            }
-            continue
+        previous_for_city = previous_events_for_city(
+            previous_events, city, start, end
+        )
 
-        any_success = True
+        songkick_events, songkick_notes, songkick_ok, songkick_stale, songkick_error = (
+            fetch_source_or_previous(
+                "Songkick", fetch_songkick_city, city, start, end, previous_for_city
+            )
+        )
+        kup_events, kup_notes, kup_ok, kup_stale, kup_error = fetch_source_or_previous(
+            "KupBilecik", fetch_kupbilecik_city, city, start, end, previous_for_city
+        )
+
+        if songkick_ok:
+            sources_ok.add("Songkick")
+        if kup_ok:
+            sources_ok.add("KupBilecik")
+        if songkick_ok or kup_ok:
+            any_success = True
+
+        events, duplicates = merge_events(songkick_events, kup_events)
+        total_duplicates += duplicates
         by_city[cid] = events
+
+        notes = list(songkick_notes) + list(kup_notes)
+        if duplicates:
+            notes.append(
+                f"Połączono źródła: pominięto {duplicates} powtórzeń z KupBilecik"
+            )
+        counts = source_counts(events)
+        stale = (not songkick_ok or songkick_stale) and (not kup_ok or kup_stale)
+        if not songkick_ok and not kup_ok:
+            stale = True
+        errors = [err for err in (songkick_error, kup_error) if err]
+        prev = previous_meta.get(cid) or {}
         city_meta[cid] = {
             "id": cid,
             "name": city["name"],
             "metro_ids": [m["id"] for m in city["metros"]],
             "source_metros": [metro_url(m) for m in city["metros"]],
-            "updated_at": generated.isoformat(timespec="seconds"),
-            "ok": True,
-            "stale": False,
-            "error": None,
+            "kupbilecik_ids": [p["id"] for p in city.get("kupbilecik") or []],
+            "updated_at": generated.isoformat(timespec="seconds")
+            if (songkick_ok or kup_ok)
+            else prev.get("updated_at"),
+            "ok": bool(songkick_ok or kup_ok),
+            "stale": stale,
+            "error": "; ".join(errors) if errors else None,
             "count": len(events),
+            "counts_by_source": counts,
+            "duplicates_removed": duplicates,
             "date_from": events[0]["date"] if events else None,
             "date_to": events[-1]["date"] if events else None,
-            "partial": bool(failures),
+            "partial": (not songkick_ok) or (not kup_ok),
             "notes": notes,
         }
-        print(f"Zapisano {len(events)} koncertów dla {city['name']}")
+        print(
+            f"Zapisano {len(events)} koncertów dla {city['name']} "
+            f"(Songkick {counts.get('Songkick', 0)}, "
+            f"KupBilecik {counts.get('KupBilecik', 0)}, "
+            f"powtórzenia {duplicates})"
+        )
         if events:
             print(f"  zakres: {events[0]['date']} – {events[-1]['date']}")
         for note in notes:
@@ -669,13 +973,21 @@ def main() -> int:
         key=lambda e: (e["date"], e["time"] or "99:99", e["city"], e["artist"].lower())
     )
 
+    sources_used = [
+        name for name in ("Songkick", "KupBilecik") if name in sources_ok
+    ]
+    if not sources_used:
+        sources_used = ["Songkick", "KupBilecik"]
+
     payload = {
         "updated_at": generated.isoformat(timespec="seconds"),
         "timezone": "Europe/Warsaw",
         "date_from": start.isoformat(),
         "date_to": end.isoformat(),
-        "sources_used": ["Songkick"],
+        "sources_used": sources_used,
+        "duplicates_removed": total_duplicates,
         "count": len(all_events),
+        "counts_by_source": source_counts(all_events),
         "cities": [city_meta[c["id"]] for c in CITIES],
         "events": all_events,
     }
@@ -686,6 +998,8 @@ def main() -> int:
     write_csv(all_events)
 
     print(f"\nRazem {len(all_events)} koncertów")
+    print(f"Źródła: {', '.join(sources_used)}")
+    print(f"Powtórzenia między źródłami: {total_duplicates}")
     print(f"JSON: {JSON_PATH}")
     print(f"CSV: {CSV_PATH}")
     for city in CITIES:
@@ -694,7 +1008,11 @@ def main() -> int:
         rng = ""
         if meta.get("date_from"):
             rng = f", {meta['date_from']} – {meta['date_to']}"
-        print(f"  {city['name']}: {meta['count']}{rng}{flag}")
+        counts = meta.get("counts_by_source") or {}
+        by_src = ", ".join(
+            f"{name} {counts[name]}" for name in ("Songkick", "KupBilecik") if name in counts
+        )
+        print(f"  {city['name']}: {meta['count']} ({by_src or 'brak'}){rng}{flag}")
     return 0
 
 

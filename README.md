@@ -7,9 +7,14 @@ Prosta lista nadchodzących koncertów w największych miastach Polski, publikow
 
 ## Jak to działa
 
-`index.html` wczytuje `data/concerts.json` i pokazuje zakładki dla miast: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin. Przy każdym wydarzeniu są data, artysta, miejsce i link do Songkick.
+`index.html` wczytuje `data/concerts.json` i pokazuje zakładki dla miast: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin. Przy każdym wydarzeniu są data, artysta, miejsce i link do źródła (Songkick albo KupBilecik).
 
-Dane pochodzą z publicznych stron miesięcznych Songkick (JSON-LD), bez płatnego API. Skrypt `scripts/update.py` zapisuje też `data/concerts.csv`.
+Dane pochodzą z publicznych stron, bez płatnego API:
+
+- miesięczne listy Songkick (JSON-LD)
+- listy koncertów KupBilecik w danym mieście (JSON-LD)
+
+Skrypt `scripts/update.py` łączy oba źródła, usuwa powtórzenia (ta sama data oraz podobny artysta i miejsce) i zapisuje też `data/concerts.csv`. Jeśli jedno źródło nie odpowie, lista z drugiego zostaje, a ewentualnie używana jest poprzednia wersja tego źródła.
 
 GitHub Action (`.github/workflows/update.yml`) uruchamia się co 3 dni około 7:00 czasu warszawskiego (`0 6 */3 * *` UTC) oraz ręcznie (`workflow_dispatch`). Jeśli lista się zmieni, bot zatwierdza nowy JSON i CSV.
 
@@ -19,9 +24,7 @@ GitHub Action (`.github/workflows/update.yml`) uruchamia się co 3 dni około 7:
 python3 scripts/update.py
 ```
 
-Skrypt używa tylko biblioteki standardowej Pythona 3. Jeśli pobranie jednego miasta się nie uda, zostaje poprzednia lista tego miasta (bez wydarzeń, które już minęły).
-
-Okno dat: od dzisiaj (strefa `Europe/Warsaw`) do końca trzeciego kolejnego miesiąca kalendarzowego.
+Skrypt używa tylko biblioteki standardowej Pythona 3. Okno dat: od dzisiaj (strefa `Europe/Warsaw`) do końca trzeciego kolejnego miesiąca kalendarzowego.
 
 ## Źródła Songkick
 
@@ -36,7 +39,28 @@ Okno dat: od dzisiaj (strefa `Europe/Warsaw`) do końca trzeciego kolejnego mies
 | Katowice | 31745 | https://www.songkick.com/metro-areas/31745-poland-katowice |
 | Szczecin | 31779 | https://www.songkick.com/metro-areas/31779-poland-szczecin |
 
-Songkick czasem odpowiada `HTTP 406` albo `403` na zwykłe żądania albo z adresów runnerów GitHub Actions. Skrypt wysyła nagłówki przeglądarki; gdyby automatyczna aktualizacja przestała przechodzić, listę można odświeżyć lokalnie i wypchnąć pliki.
+## Źródła KupBilecik
+
+| Zakładka | Identyfikator miasta | Adres |
+|---|---|---|
+| Warszawa | 3 | https://www.kupbilecik.pl/pl/concerts?qc=3 |
+| Kraków | 2 | https://www.kupbilecik.pl/pl/concerts?qc=2 |
+| Wrocław | 78 | https://www.kupbilecik.pl/pl/concerts?qc=78 |
+| Łódź | 9 | https://www.kupbilecik.pl/pl/concerts?qc=9 |
+| Poznań | 27 | https://www.kupbilecik.pl/pl/concerts?qc=27 |
+| Trójmiasto | 55 (Gdańsk), 113 (Gdynia), 64 (Sopot) | osobne listy, potem złożone w jedną zakładkę |
+| Katowice | 61 | https://www.kupbilecik.pl/pl/concerts?qc=61 |
+| Szczecin | 10 | https://www.kupbilecik.pl/pl/concerts?qc=10 |
+
+KupBilecik domyślnie pokazuje też wydarzenia z okolic. Skrypt zawęża odległość (`qcd=1`) i zostawia tylko lokale z adresem w wybranym mieście (w Trójmieście: Gdańsk, Gdynia albo Sopot).
+
+## Uwagi
+
+Songkick czasem odpowiada `HTTP 406` albo `403` na zwykłe żądania albo z adresów runnerów GitHub Actions. KupBilecik może zmienić strukturę stron albo ograniczyć automatyczne pobieranie. Skrypt wysyła nagłówki przeglądarki i przy błędzie jednego źródła nie kasuje drugiego; gdyby automatyczna aktualizacja przestała przechodzić, listę można odświeżyć lokalnie i wypchnąć pliki.
+
+Na KupBilecik jest sporo regularnych, turystycznych koncertów (na przykład chopinowskich w Warszawie). Trafiają na listę, jeśli serwis podaje konkretną datę, miejsce i miasto. Stand-up i kabaret są pomijane.
+
+Nie używamy eBilet, bo wiele kart to całe trasy bez jednego miasta i daty, ani Going, bo lista wymaga JavaScriptu.
 
 ## Włączenie GitHub Pages
 
