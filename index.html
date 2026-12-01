@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koncerty w Polsce</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 3rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #111;
+      background: #fff;
+    }
+    main { max-width: 44rem; margin: 0 auto; }
+    h1 { margin: 0 0 0.35rem; font-size: 1.6rem; font-weight: 600; }
+    .meta { margin: 0 0 1.1rem; color: #444; }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 0;
+      border-bottom: 1px solid #ddd;
+      margin: 0 0 1rem;
+    }
+    .tablist button {
+      cursor: pointer;
+      padding: 0.45rem 0.7rem 0.5rem;
+      color: #444;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font: inherit;
+    }
+    .tablist button[aria-selected="true"] {
+      color: #111;
+      border-bottom-color: #111;
+      font-weight: 600;
+    }
+    .tablist button .n { color: #666; font-weight: 400; }
+    .panel[hidden] { display: none; }
+    h2 { margin: 1.75rem 0 0.6rem; font-size: 1.15rem; font-weight: 600; }
+    .city-meta { margin: 0 0 0.75rem; color: #444; }
+    .note { margin: 0 0 1rem; color: #444; }
+    .error { margin: 1rem 0; color: #444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.55rem 0.6rem 0.55rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    th { font-weight: 600; border-bottom: 1px solid #111; }
+    a { color: #0645ad; }
+    a:visited { color: #5a2d7a; }
+    footer { margin-top: 2.5rem; color: #444; font-size: 0.9rem; }
+    footer p { margin: 0.4rem 0 0; }
+    @media (max-width: 640px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { padding: 0.85rem 0; border-bottom: 1px solid #ddd; }
+      td { padding: 0.1rem 0; border: 0; }
+      td[data-label="Artysta"] { font-weight: 600; margin-top: 0.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Koncerty w Polsce</h1>
+    <p class="meta" id="meta">Wczytuję listę koncertów…</p>
+    <div id="app"></div>
+    <footer>
+      <p>Lista na podstawie publicznych danych Songkick. Zakładki: Warszawa, Kraków, Wrocław, Łódź, Poznań, Trójmiasto (Gdańsk, Gdynia, Sopot), Katowice i Szczecin.</p>
+      <p>Godziny, miejsca i składy mogą się zmienić — sprawdź stronę wydarzenia przed wyjściem.</p>
+    </footer>
+  </main>
+  <script>
+    const MONTH_PL = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+    const MONTH_NOM = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function pluralKoncerty(count) {
+      if (count === 1) return "1 koncert";
+      const mod10 = count % 10;
+      const mod100 = count % 100;
+      if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) {
+        return count + " koncerty";
+      }
+      return count + " koncertów";
+    }
+
+    function formatDatePl(isoDate, timeStr) {
+      const [year, month, day] = isoDate.split("-").map(Number);
+      let text = day + " " + MONTH_PL[month - 1] + " " + year;
+      if (timeStr) text += ", " + timeStr;
+      return text;
+    }
+
+    function formatDateShort(isoDate) {
+      return formatDatePl(isoDate, null);
+    }
+
+    function displayVenue(event, cityId) {
+      const venue = event.venue || "miejsce niepodane";
+      const city = event.city || "";
+      if (cityId === "trojmiasto" && city && !venue.toLowerCase().includes(city.toLowerCase())) {
+        return venue + ", " + city;
+      }
+      return venue;
+    }
+
+    function eventsForCity(events, city) {
+      return events.filter((event) => {
+        if (event.city_id) return event.city_id === city.id;
+        const names = new Set((city.localities || [city.name]).map((name) => name.toLowerCase()));
+        return names.has(String(event.city || "").toLowerCase());
+      });
+    }
+
+    function renderCityTables(events, city) {
+      if (!events.length) {
+        return "<p>Brak nadchodzących koncertów w wybranym okresie.</p>";
+      }
+      const groups = [];
+      let current = null;
+      for (const event of events) {
+        const key = event.date.slice(0, 7);
+        if (!current || current.key !== key) {
+          current = { key, year: Number(event.date.slice(0, 4)), month: Number(event.date.slice(5, 7)), rows: [] };
+          groups.push(current);
+        }
+        const venue = displayVenue(event, city.id);
+        const url = event.url || "";
+        const link = url
+          ? "<a href=\"" + escapeHtml(url) + "\">Songkick</a>"
+          : "";
+        current.rows.push(
+          "<tr>" +
+            "<td data-label=\"Data\">" + escapeHtml(formatDatePl(event.date, event.time)) + "</td>" +
+            "<td data-label=\"Artysta\">" + escapeHtml(event.artist || "") + "</td>" +
+            "<td data-label=\"Miejsce\">" + escapeHtml(venue) + "</td>" +
+            "<td data-label=\"Link\">" + link + "</td>" +
+          "</tr>"
+        );
+      }
+      return groups.map((group) => {
+        return "<h2>" + escapeHtml(MONTH_NOM[group.month - 1] + " " + group.year) + "</h2>" +
+          "<table><thead><tr><th>Data</th><th>Artysta</th><th>Miejsce</th><th>Link</th></tr></thead>" +
+          "<tbody>" + group.rows.join("") + "</tbody></table>";
+      }).join("");
+    }
+
+    function activateTab(cityId) {
+      document.querySelectorAll(".tablist button").forEach((button) => {
+        button.setAttribute("aria-selected", button.dataset.cityId === cityId ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.hidden = panel.id !== "panel-" + cityId;
+      });
+      if (history.replaceState) {
+        history.replaceState(null, "", "#" + cityId);
+      } else {
+        location.hash = cityId;
+      }
+    }
+
+    function render(data) {
+      const cities = data.cities || [];
+      const events = data.events || [];
+      const updated = (data.updated_at || "").slice(0, 10);
+      const total = typeof data.count === "number" ? data.count : events.length;
+      const range = data.date_from && data.date_to
+        ? formatDateShort(data.date_from) + " – " + formatDateShort(data.date_to)
+        : "";
+      document.getElementById("meta").textContent =
+        "Ostatnia aktualizacja: " + (updated ? formatDateShort(updated) : "nieznana") +
+        " · " + pluralKoncerty(total) + " w " + cities.length + " miastach" +
+        (range ? " · " + range : "");
+
+      const tabs = document.createElement("div");
+      tabs.className = "tablist";
+      tabs.setAttribute("role", "tablist");
+      const panelsWrap = document.createElement("div");
+
+      cities.forEach((city, index) => {
+        const cityEvents = eventsForCity(events, city);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("role", "tab");
+        button.dataset.cityId = city.id;
+        button.id = "tab-" + city.id;
+        button.setAttribute("aria-controls", "panel-" + city.id);
+        button.innerHTML = escapeHtml(city.name) + " <span class=\"n\">" + cityEvents.length + "</span>";
+        button.addEventListener("click", () => activateTab(city.id));
+        tabs.appendChild(button);
+
+        const panel = document.createElement("section");
+        panel.className = "panel";
+        panel.id = "panel-" + city.id;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", "tab-" + city.id);
+        panel.hidden = index !== 0;
+
+        let html = "";
+        if (cityEvents.length) {
+          const first = cityEvents[0].date;
+          const last = cityEvents[cityEvents.length - 1].date;
+          html += "<p class=\"city-meta\">" + escapeHtml(formatDateShort(first) + " – " + formatDateShort(last)) + "</p>";
+        }
+        if (city.stale) {
+          const when = city.updated_at ? formatDateShort(String(city.updated_at).slice(0, 10)) : "wcześniej";
+          html += "<p class=\"note\">To lista z poprzedniej aktualizacji (" + escapeHtml(when) + ") — tym razem nie udało się pobrać świeżych danych.</p>";
+        }
+        html += renderCityTables(cityEvents, city);
+        panel.innerHTML = html;
+        panelsWrap.appendChild(panel);
+      });
+
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      app.appendChild(tabs);
+      app.appendChild(panelsWrap);
+
+      const requested = (location.hash || "").replace(/^#/, "");
+      const exists = cities.some((city) => city.id === requested);
+      activateTab(exists ? requested : (cities[0] && cities[0].id) || "warszawa");
+    }
+
+    fetch("data/concerts.json", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(render)
+      .catch((error) => {
+        document.getElementById("meta").textContent = "Nie udało się wczytać listy koncertów.";
+        document.getElementById("app").innerHTML =
+          "<p class=\"error\">Sprawdź połączenie albo spróbuj odświeżyć stronę. (" + escapeHtml(error.message) + ")</p>";
+      });
+  </script>
+</body>
+</html>
