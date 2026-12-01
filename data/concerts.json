@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T13:09:39+01:00",
+  "updated_at": "2026-12-01T13:12:18+01:00",
   "timezone": "Europe/Warsaw",
   "date_from": "2026-12-01",
   "date_to": "2027-03-31",
@@ -26,7 +26,7 @@
       "kupbilecik_ids": [
         3
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -62,7 +62,7 @@
       "kupbilecik_ids": [
         2
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -97,7 +97,7 @@
       "kupbilecik_ids": [
         78
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -133,7 +133,7 @@
       "kupbilecik_ids": [
         9
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -169,7 +169,7 @@
       "kupbilecik_ids": [
         27
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -208,7 +208,7 @@
         113,
         64
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -249,7 +249,7 @@
       "kupbilecik_ids": [
         61
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -284,7 +284,7 @@
       "kupbilecik_ids": [
         10
       ],
-      "updated_at": "2026-12-01T13:09:39+01:00",
+      "updated_at": "2026-12-01T13:12:18+01:00",
       "ok": true,
       "stale": false,
       "error": null,
