@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-07T07:20:50+01:00",
+  "updated_at": "2026-12-10T07:17:37+01:00",
   "timezone": "Europe/Warsaw",
-  "date_from": "2026-12-07",
+  "date_from": "2026-12-10",
   "date_to": "2027-03-31",
   "sources_used": [
     "Songkick",
     "KupBilecik"
   ],
-  "duplicates_removed": 106,
-  "count": 1318,
+  "duplicates_removed": 116,
+  "count": 1322,
   "counts_by_source": {
-    "KupBilecik": 981,
-    "Songkick": 337
+    "KupBilecik": 992,
+    "Songkick": 330
   },
   "cities": [
     {
@@ -26,28 +26,28 @@
       "kupbilecik_ids": [
         3
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 340,
+      "count": 334,
       "counts_by_source": {
-        "KupBilecik": 189,
-        "Songkick": 151
+        "KupBilecik": 185,
+        "Songkick": 149
       },
-      "duplicates_removed": 38,
-      "date_from": "2026-12-07",
+      "duplicates_removed": 40,
+      "date_from": "2026-12-10",
       "date_to": "2027-03-25",
       "partial": false,
       "notes": [
         "Songkick poland-warsaw/december-2026: 50 wydarzeń w JSON-LD",
-        "Songkick poland-warsaw/january-2027: 29 wydarzeń w JSON-LD",
-        "Songkick poland-warsaw/february-2027: 46 wydarzeń w JSON-LD",
+        "Songkick poland-warsaw/january-2027: 30 wydarzeń w JSON-LD",
+        "Songkick poland-warsaw/february-2027: 48 wydarzeń w JSON-LD",
         "Songkick poland-warsaw/march-2027: 50 wydarzeń w JSON-LD",
-        "Songkick: odrzucono 3 wydarzeń spoza Warszawa",
+        "Songkick: odrzucono 5 wydarzeń spoza Warszawa",
         "KupBilecik warszawa: 20 wydarzeń na stronie 1/12",
-        "KupBilecik: 227 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 38 powtórzeń z KupBilecik"
+        "KupBilecik: 225 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 40 powtórzeń z KupBilecik"
       ]
     },
     {
@@ -62,17 +62,17 @@
       "kupbilecik_ids": [
         2
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 195,
+      "count": 191,
       "counts_by_source": {
-        "KupBilecik": 134,
-        "Songkick": 61
+        "KupBilecik": 131,
+        "Songkick": 60
       },
-      "duplicates_removed": 15,
-      "date_from": "2026-12-07",
+      "duplicates_removed": 17,
+      "date_from": "2026-12-10",
       "date_to": "2027-03-30",
       "partial": false,
       "notes": [
@@ -81,8 +81,8 @@
         "Songkick poland-krakow/february-2027: 23 wydarzeń w JSON-LD",
         "Songkick poland-krakow/march-2027: 17 wydarzeń w JSON-LD",
         "KupBilecik krakow: 20 wydarzeń na stronie 1/8",
-        "KupBilecik: 149 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 15 powtórzeń z KupBilecik"
+        "KupBilecik: 148 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 17 powtórzeń z KupBilecik"
       ]
     },
     {
@@ -97,7 +97,7 @@
       "kupbilecik_ids": [
         78
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
@@ -107,7 +107,7 @@
         "Songkick": 32
       },
       "duplicates_removed": 8,
-      "date_from": "2026-12-07",
+      "date_from": "2026-12-10",
       "date_to": "2027-03-30",
       "partial": false,
       "notes": [
@@ -133,28 +133,28 @@
       "kupbilecik_ids": [
         9
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 93,
+      "count": 94,
       "counts_by_source": {
         "KupBilecik": 84,
-        "Songkick": 9
+        "Songkick": 10
       },
-      "duplicates_removed": 8,
-      "date_from": "2026-12-07",
+      "duplicates_removed": 9,
+      "date_from": "2026-12-10",
       "date_to": "2027-03-31",
       "partial": false,
       "notes": [
-        "Songkick poland-lodz/december-2026: 24 wydarzeń w JSON-LD",
+        "Songkick poland-lodz/december-2026: 25 wydarzeń w JSON-LD",
         "Songkick poland-lodz/january-2027: 6 wydarzeń w JSON-LD",
-        "Songkick poland-lodz/february-2027: 1 wydarzeń w JSON-LD",
+        "Songkick poland-lodz/february-2027: 2 wydarzeń w JSON-LD",
         "Songkick poland-lodz/march-2027: 1 wydarzeń w JSON-LD",
         "Songkick: odrzucono 3 wydarzeń spoza Łódź",
         "KupBilecik lodz: 20 wydarzeń na stronie 1/5",
-        "KupBilecik: 92 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 8 powtórzeń z KupBilecik"
+        "KupBilecik: 93 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 9 powtórzeń z KupBilecik"
       ]
     },
     {
@@ -169,26 +169,26 @@
       "kupbilecik_ids": [
         27
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 142,
+      "count": 143,
       "counts_by_source": {
-        "KupBilecik": 110,
-        "Songkick": 32
+        "KupBilecik": 112,
+        "Songkick": 31
       },
       "duplicates_removed": 12,
-      "date_from": "2026-12-07",
+      "date_from": "2026-12-10",
       "date_to": "2027-03-31",
       "partial": false,
       "notes": [
-        "Songkick poland-poznan/december-2026: 44 wydarzeń w JSON-LD",
+        "Songkick poland-poznan/december-2026: 45 wydarzeń w JSON-LD",
         "Songkick poland-poznan/january-2027: 4 wydarzeń w JSON-LD",
         "Songkick poland-poznan/february-2027: 11 wydarzeń w JSON-LD",
         "Songkick poland-poznan/march-2027: 8 wydarzeń w JSON-LD",
         "KupBilecik poznan: 20 wydarzeń na stronie 1/7",
-        "KupBilecik: 122 koncertów po filtrze miasta",
+        "KupBilecik: 124 koncertów po filtrze miasta",
         "Połączono źródła: pominięto 12 powtórzeń z KupBilecik"
       ]
     },
@@ -208,33 +208,33 @@
         113,
         64
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 264,
+      "count": 277,
       "counts_by_source": {
-        "KupBilecik": 227,
-        "Songkick": 37
+        "Songkick": 35,
+        "KupBilecik": 242
       },
-      "duplicates_removed": 12,
-      "date_from": "2026-12-07",
+      "duplicates_removed": 14,
+      "date_from": "2026-12-10",
       "date_to": "2027-03-31",
       "partial": false,
       "notes": [
         "Songkick poland-gdansk/december-2026: 50 wydarzeń w JSON-LD",
         "Songkick poland-gdansk/january-2027: 3 wydarzeń w JSON-LD",
         "Songkick poland-gdansk/february-2027: 4 wydarzeń w JSON-LD",
-        "Songkick poland-gdansk/march-2027: 6 wydarzeń w JSON-LD",
+        "Songkick poland-gdansk/march-2027: 7 wydarzeń w JSON-LD",
         "Songkick poland-gdynia/december-2026: 6 wydarzeń w JSON-LD",
         "Songkick poland-gdynia/january-2027: 2 wydarzeń w JSON-LD",
         "Songkick poland-gdynia/february-2027: 1 wydarzeń w JSON-LD",
         "Songkick poland-gdynia/march-2027: 2 wydarzeń w JSON-LD",
         "KupBilecik gdansk: 20 wydarzeń na stronie 1/10",
-        "KupBilecik gdynia: 20 wydarzeń na stronie 1/2",
+        "KupBilecik gdynia: 20 wydarzeń na stronie 1/3",
         "KupBilecik sopot: 14 wydarzeń na stronie 1/1",
-        "KupBilecik: 239 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 12 powtórzeń z KupBilecik"
+        "KupBilecik: 256 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 14 powtórzeń z KupBilecik"
       ]
     },
     {
@@ -249,27 +249,27 @@
       "kupbilecik_ids": [
         61
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 60,
+      "count": 61,
       "counts_by_source": {
-        "Songkick": 8,
-        "KupBilecik": 52
+        "KupBilecik": 54,
+        "Songkick": 7
       },
-      "duplicates_removed": 5,
-      "date_from": "2026-12-08",
+      "duplicates_removed": 6,
+      "date_from": "2026-12-11",
       "date_to": "2027-03-30",
       "partial": false,
       "notes": [
-        "Songkick poland-katowice/december-2026: 19 wydarzeń w JSON-LD",
+        "Songkick poland-katowice/december-2026: 18 wydarzeń w JSON-LD",
         "Songkick poland-katowice/january-2027: 1 wydarzeń w JSON-LD",
         "Songkick poland-katowice/february-2027: 2 wydarzeń w JSON-LD",
         "Songkick poland-katowice/march-2027: 2 wydarzeń w JSON-LD",
         "KupBilecik katowice: 20 wydarzeń na stronie 1/3",
-        "KupBilecik: 57 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 5 powtórzeń z KupBilecik"
+        "KupBilecik: 60 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 6 powtórzeń z KupBilecik"
       ]
     },
     {
@@ -284,656 +284,40 @@
       "kupbilecik_ids": [
         10
       ],
-      "updated_at": "2026-12-07T07:20:50+01:00",
+      "updated_at": "2026-12-10T07:17:37+01:00",
       "ok": true,
       "stale": false,
       "error": null,
-      "count": 49,
+      "count": 47,
       "counts_by_source": {
-        "KupBilecik": 42,
-        "Songkick": 7
+        "Songkick": 6,
+        "KupBilecik": 41
       },
-      "duplicates_removed": 8,
-      "date_from": "2026-12-07",
+      "duplicates_removed": 10,
+      "date_from": "2026-12-10",
       "date_to": "2027-03-13",
       "partial": false,
       "notes": [
-        "Songkick poland-szczecin/december-2026: 11 wydarzeń w JSON-LD",
+        "Songkick poland-szczecin/december-2026: 10 wydarzeń w JSON-LD",
         "Songkick poland-szczecin/january-2027: 1 wydarzeń w JSON-LD",
         "Songkick poland-szczecin/february-2027: 0 wydarzeń w JSON-LD",
         "Songkick poland-szczecin/march-2027: 0 wydarzeń w JSON-LD",
         "KupBilecik szczecin: 20 wydarzeń na stronie 1/3",
-        "KupBilecik: 50 koncertów po filtrze miasta",
-        "Połączono źródła: pominięto 8 powtórzeń z KupBilecik"
+        "KupBilecik: 51 koncertów po filtrze miasta",
+        "Połączono źródła: pominięto 10 powtórzeń z KupBilecik"
       ]
     }
   ],
   "events": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-10",
       "time": "17:00",
       "artist": "Koncert Chopinowski",
       "venue": "Sala Koncertowa Fryderyk",
       "city": "Warszawa",
       "city_id": "warszawa",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/229417/warszawa/koncert-chopinowski",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "18:00",
-      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225632/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "18:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe",
-      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
-      "city": "Wrocław",
-      "city_id": "wroclaw",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228746/wroclaw/chopin-friends-koncerty-fortepianowe",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "18:30",
-      "artist": "Koncert Chopinowski, Stare Miasto",
-      "venue": "Muzeum Archidiecezji Warszawskiej",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/210649/warszawa/koncert-chopinowski-stare-miasto",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Chopin Old Town Gdańsk - piwnica Bazyliki Mariackiej",
-      "venue": "Sala pod Bazyliką Mariacką",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/218009/gdansk/chopin-old-town-gdansk-piwnica-bazyliki-mariackiej",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225675/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
-      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
-      "city": "Poznań",
-      "city_id": "poznan",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228773/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Piwnica Pod Baranami - Kolędy i Pastorałki",
-      "venue": "Filharmonia im. Mieczysława Karłowicza",
-      "city": "Szczecin",
-      "city_id": "szczecin",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/224640/szczecin/piwnica-pod-baranami-koledy-i-pastoralki",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Jerzy Skrzypczyk, Marcin Niewęgłowski, Marek Jabłoński",
-      "venue": "Scena Relax",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/187387/warszawa/czerwone-gitary",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Koncert Chopinowski Chopin Point Warsaw",
-      "venue": "Stara Galeria ZPAF",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/230634/warszawa/koncert-chopinowski-chopin-point-warsaw",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Koncert Przy Świecach",
-      "venue": "Sala Koncertowa Fryderyk",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/227353/warszawa/koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Tonic Walter",
-      "venue": "Hydrozagadka",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43266030-tonic-walter-at-hydrozagadka",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Waldemar Malicki - Wirtuoz i Małgorzata",
-      "venue": "Teatr Kamienica - Scena ORLA",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/198325/warszawa/waldemar-malicki-wirtuoz-i-malgorzata",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Anita Lipnicka",
-      "venue": "Teatr Muzyczny Capitol",
-      "city": "Wrocław",
-      "city_id": "wroclaw",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/210560/wroclaw/anita-lipnicka",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Leszek Możdżer",
-      "venue": "Hala Stulecia - Sala Audytoryjna",
-      "city": "Wrocław",
-      "city_id": "wroclaw",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/208359/wroclaw/trio-mozdzer-danielsson-fresco",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "artist": "Grażyna Łobaszewska",
-      "venue": "Pub Keja",
-      "city": "Łódź",
-      "city_id": "lodz",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/219463/lodz/grazyna-lobaszewska",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:15",
-      "artist": "I like Chopin - kameralny koncert przy świecach",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/219512/gdansk/i-like-chopin-kameralny-koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:30",
-      "artist": "Kasia Lins",
-      "venue": "Stodoła",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43376656-kasia-lins-at-stodola",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:30",
-      "artist": "Lavina",
-      "venue": "VooDoo Club",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43509499-lavina-at-voodoo-club",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "20:30",
-      "artist": "Chopin & Friends Concert By Candle Glow",
-      "venue": "Kościół św. Katarzyny",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226053/gdansk/chopin-friends-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": "20:30",
-      "artist": "I like Queen - Piano Show",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/213951/gdansk/i-like-queen-piano-show",
-      "genre": null
-    },
-    {
-      "date": "2026-12-07",
-      "time": null,
-      "artist": "Gautier Capuçon, Frank Braley, Jérôme Ducros, Elias Moncado, Lise Berthaud",
-      "venue": "",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43554495-gautier-capucon-at-unknown-venue",
-      "genre": "klasyka"
-    },
-    {
-      "date": "2026-12-08",
-      "time": "17:00",
-      "artist": "Koncert Chopinowski",
-      "venue": "Sala Koncertowa Fryderyk",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/229418/warszawa/koncert-chopinowski",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "18:00",
-      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225633/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "18:00",
-      "artist": "Don Vasyl",
-      "venue": "NOWA DEKADENCJA Szczecińskie Centrum Kultury - Scena Dekadencja",
-      "city": "Szczecin",
-      "city_id": "szczecin",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/207447/szczecin/don-vasyl-i-gwiazdy-cyganskiej-piesni",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "18:00",
-      "artist": "Ofelia",
-      "venue": "Klub Mechanik",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43409009-ofelia-at-klub-mechanik",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "18:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe",
-      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
-      "city": "Wrocław",
-      "city_id": "wroclaw",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228747/wroclaw/chopin-friends-koncerty-fortepianowe",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "18:30",
-      "artist": "Koncert Chopinowski, Stare Miasto",
-      "venue": "Muzeum Archidiecezji Warszawskiej",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/210652/warszawa/koncert-chopinowski-stare-miasto",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Chopin Old Town Gdańsk - piwnica Bazyliki Mariackiej",
-      "venue": "Sala pod Bazyliką Mariacką",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/218010/gdansk/chopin-old-town-gdansk-piwnica-bazyliki-mariackiej",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Leszek Możdżer",
-      "venue": "Polska Filharmonia Bałtycka",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/208361/gdansk/trio-mozdzer-danielsson-fresco",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225676/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
-      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
-      "city": "Poznań",
-      "city_id": "poznan",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228774/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Naviband",
-      "venue": "Jazzment Klub",
-      "city": "Szczecin",
-      "city_id": "szczecin",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43412283-naviband-at-jazzment-klub",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Koncert Chopinowski Chopin Point Warsaw",
-      "venue": "Stara Galeria ZPAF",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/230635/warszawa/koncert-chopinowski-chopin-point-warsaw",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Koncert Przy Świecach",
-      "venue": "Sala Koncertowa Fryderyk",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/227354/warszawa/koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:00",
-      "artist": "Michał Wiśniewski",
-      "venue": "Teatr Muzyczny",
-      "city": "Łódź",
-      "city_id": "lodz",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/207089/lodz/michal-wisniewski",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "19:15",
-      "artist": "I like Chopin - kameralny koncert przy świecach",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/219513/gdansk/i-like-chopin-kameralny-koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "20:30",
-      "artist": "Chopin & Friends Concert By Candle Glow",
-      "venue": "Kościół św. Katarzyny",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226054/gdansk/chopin-friends-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": "20:30",
-      "artist": "I like Queen - Piano Show",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/213952/gdansk/i-like-queen-piano-show",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": null,
-      "artist": "hubris. (CH)",
-      "venue": "Korba",
-      "city": "Katowice",
-      "city_id": "katowice",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43404427-hubris-ch-at-korba",
-      "genre": null
-    },
-    {
-      "date": "2026-12-08",
-      "time": null,
-      "artist": "The Ocean, Psychonaut, Pothamus",
-      "venue": "Hype Park",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43269593-ocean-at-hype-park",
-      "genre": "metal"
-    },
-    {
-      "date": "2026-12-09",
-      "time": "17:30",
-      "artist": "Actus Humanus",
-      "venue": "Ratusz Staromiejski",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43454173-actus-humanus-at-ratusz-staromiejski",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "18:00",
-      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225634/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "18:00",
-      "artist": "Ofelia",
-      "venue": "Klub pod Minogą",
-      "city": "Poznań",
-      "city_id": "poznan",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43409003-ofelia-at-klub-pod-minoga",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "18:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe",
-      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
-      "city": "Wrocław",
-      "city_id": "wroclaw",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228748/wroclaw/chopin-friends-koncerty-fortepianowe",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "18:30",
-      "artist": "Koncert Chopinowski, Stare Miasto",
-      "venue": "Muzeum Archidiecezji Warszawskiej",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/210650/warszawa/koncert-chopinowski-stare-miasto",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "18:30",
-      "artist": "Koncert przy świecach: Muzyka filmowa - Hans Zimmer i inni",
-      "venue": "Terminal Kultury Gocław",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/224743/warszawa/koncert-przy-swiecach-muzyka-filmowa-hans-zimmer-i-inni",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:00",
-      "artist": "Chopin Old Town Gdańsk - piwnica Bazyliki Mariackiej",
-      "venue": "Sala pod Bazyliką Mariacką",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/218011/gdansk/chopin-old-town-gdansk-piwnica-bazyliki-mariackiej",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:00",
-      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225677/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:00",
-      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
-      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
-      "city": "Poznań",
-      "city_id": "poznan",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228775/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:00",
-      "artist": "Koncert Chopinowski Chopin Point Warsaw",
-      "venue": "Stara Galeria ZPAF",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/230636/warszawa/koncert-chopinowski-chopin-point-warsaw",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:00",
-      "artist": "Koncert Przy Świecach",
-      "venue": "Sala Koncertowa Fryderyk",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/225731/warszawa/koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:15",
-      "artist": "I like Chopin - kameralny koncert przy świecach",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/219514/gdansk/i-like-chopin-kameralny-koncert-przy-swiecach",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "19:30",
-      "artist": "The Ocean, Psychonaut, Pothamus",
-      "venue": "Klub Proxima",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43269600-ocean-at-klub-proxima",
-      "genre": "metal"
-    },
-    {
-      "date": "2026-12-09",
-      "time": "20:00",
-      "artist": "Actus Humanus, Kiya Tabassian",
-      "venue": "Dwór Artusa",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43454159-actus-humanus-at-dwor-artusa",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "20:30",
-      "artist": "Chopin & Friends Concert By Candle Glow",
-      "venue": "Kościół św. Katarzyny",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226055/gdansk/chopin-friends-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-09",
-      "time": "20:30",
-      "artist": "I like Queen - Piano Show",
-      "venue": "I like Chopin",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/213953/gdansk/i-like-queen-piano-show",
+      "url": "https://www.kupbilecik.pl/pl/event/229420/warszawa/koncert-chopinowski",
       "genre": null
     },
     {
@@ -945,17 +329,6 @@
       "city_id": "trojmiasto",
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43454160-actus-humanus-at-ratusz-glownego-miasta",
-      "genre": null
-    },
-    {
-      "date": "2026-12-10",
-      "time": "18:00",
-      "artist": "Jeremi Sikorski",
-      "venue": "Drizzly Grizzly",
-      "city": "Gdańsk",
-      "city_id": "trojmiasto",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43386777-jeremi-sikorski-at-drizzly-grizzly",
       "genre": null
     },
     {
@@ -1022,6 +395,17 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/218012/gdansk/chopin-old-town-gdansk-piwnica-bazyliki-mariackiej",
+      "genre": null
+    },
+    {
+      "date": "2026-12-10",
+      "time": "19:00",
+      "artist": "Jeremi Sikorski",
+      "venue": "Drizzly Grizzly",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43386777-jeremi-sikorski-at-drizzly-grizzly",
       "genre": null
     },
     {
@@ -1137,17 +521,6 @@
     {
       "date": "2026-12-10",
       "time": "20:00",
-      "artist": "Dziadek do Orzechów - Burleskowe Show // Gdynia",
-      "venue": "Nowy Harem Club",
-      "city": "Gdynia",
-      "city_id": "trojmiasto",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/229253/gdynia/dziadek-do-orzechow-burleskowe-show-gdynia",
-      "genre": null
-    },
-    {
-      "date": "2026-12-10",
-      "time": "20:00",
       "artist": "Dynazty, Enforcer",
       "venue": "Kosmos",
       "city": "Szczecin",
@@ -1187,6 +560,17 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/226057/gdansk/chopin-friends-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-10",
+      "time": "20:30",
+      "artist": "I like Queen - Piano Show",
+      "venue": "I like Chopin",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/213954/gdansk/i-like-queen-piano-show",
       "genre": null
     },
     {
@@ -1246,6 +630,17 @@
     },
     {
       "date": "2026-12-11",
+      "time": "17:00",
+      "artist": "Koncert Chopinowski",
+      "venue": "Sala Koncertowa Fryderyk",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/229421/warszawa/koncert-chopinowski",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
       "time": "17:30",
       "artist": "Actus Humanus",
       "venue": "Ratusz Głównego Miasta",
@@ -1269,6 +664,17 @@
     {
       "date": "2026-12-11",
       "time": "18:00",
+      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225637/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "18:00",
       "artist": "Everlight: Koncerty przy świecach",
       "venue": "Dom Kultury 13 Muz, Sala Kominkowa",
       "city": "Szczecin",
@@ -1286,6 +692,17 @@
       "city_id": "szczecin",
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43463628-milosc-at-dom-kultury-13-muz",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "18:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe",
+      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
+      "city": "Wrocław",
+      "city_id": "wroclaw",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228750/wroclaw/chopin-friends-koncerty-fortepianowe",
       "genre": null
     },
     {
@@ -1335,6 +752,17 @@
     {
       "date": "2026-12-11",
       "time": "19:00",
+      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225908/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
       "artist": "Wojtek Mazolewski",
       "venue": "Nowohuckie Centrum Kultury",
       "city": "Kraków",
@@ -1374,6 +802,17 @@
       "city_id": "szczecin",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/210006/szczecin/projekt-pudlo",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "artist": "Koncert Chopinowski Chopin Point Warsaw",
+      "venue": "Stara Galeria ZPAF",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230637/warszawa/koncert-chopinowski-chopin-point-warsaw",
       "genre": null
     },
     {
@@ -1456,17 +895,6 @@
     {
       "date": "2026-12-11",
       "time": "20:00",
-      "artist": "Chopin Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226000/krakow/chopin-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:00",
       "artist": "Kraków Golden Concerts",
       "venue": "Pałac pod Baranami",
       "city": "Kraków",
@@ -1533,12 +961,45 @@
     {
       "date": "2026-12-11",
       "time": "20:00",
+      "artist": "nosowska.xxx",
+      "venue": "Klub Wytwórnia",
+      "city": "Łódź",
+      "city_id": "lodz",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230805/lodz/nosowska-xxx",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "20:00",
       "artist": "Winiary Bookings",
       "venue": "Scenografia",
       "city": "Łódź",
       "city_id": "lodz",
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43352531-winiary-bookings-at-scenografia",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "20:30",
+      "artist": "Chopin & Friends Concert By Candle Glow",
+      "venue": "Kościół św. Katarzyny",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/226059/gdansk/chopin-friends-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-11",
+      "time": "20:30",
+      "artist": "I like Queen - Piano Show",
+      "venue": "I like Chopin",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/213955/gdansk/i-like-queen-piano-show",
       "genre": null
     },
     {
@@ -1709,6 +1170,17 @@
     {
       "date": "2026-12-12",
       "time": "18:00",
+      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225638/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:00",
       "artist": "Koncert przy świecach: Świąteczne Klasyki",
       "venue": "Pałac Działyńskich",
       "city": "Poznań",
@@ -1760,6 +1232,17 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43091557-northlane-at-klub-proxima",
       "genre": "metal"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe",
+      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
+      "city": "Wrocław",
+      "city_id": "wroclaw",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228751/wroclaw/chopin-friends-koncerty-fortepianowe",
+      "genre": null
     },
     {
       "date": "2026-12-12",
@@ -1830,6 +1313,17 @@
     {
       "date": "2026-12-12",
       "time": "19:00",
+      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225910/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
       "artist": "Tarja, Tarja Turunen",
       "venue": "Sala Ziemi, MTP",
       "city": "Poznań",
@@ -1847,6 +1341,17 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/221883/sopot/swiateczny-grzaniec-muzyczny",
+      "genre": null
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "artist": "Koncert Chopinowski Chopin Point Warsaw",
+      "venue": "Stara Galeria ZPAF",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230833/warszawa/koncert-chopinowski-chopin-point-warsaw",
       "genre": null
     },
     {
@@ -1951,17 +1456,6 @@
     {
       "date": "2026-12-12",
       "time": "20:00",
-      "artist": "Chopin Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226001/krakow/chopin-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-12",
-      "time": "20:00",
       "artist": "Koncert przy świecach: Michael Buble Świątecznie",
       "venue": "Pałac Działyńskich",
       "city": "Poznań",
@@ -2023,6 +1517,28 @@
       "city_id": "lodz",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/211331/lodz/rezerwat",
+      "genre": null
+    },
+    {
+      "date": "2026-12-12",
+      "time": "20:30",
+      "artist": "Chopin & Friends Concert By Candle Glow",
+      "venue": "Kościół św. Katarzyny",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/226060/gdansk/chopin-friends-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-12",
+      "time": "20:30",
+      "artist": "I like Queen - Piano Show",
+      "venue": "I like Chopin",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/213956/gdansk/i-like-queen-piano-show",
       "genre": null
     },
     {
@@ -2347,6 +1863,17 @@
     {
       "date": "2026-12-13",
       "time": "18:00",
+      "artist": "Grand Piano Trio Chopin & Friends By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225639/krakow/grand-piano-trio-chopin-friends-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-13",
+      "time": "18:00",
       "artist": "Koncert fortepianowy przy świecach: Muzyka Szkoły Magii",
       "venue": "Radio Kraków - studio im. R. Bobrowskiej",
       "city": "Kraków",
@@ -2381,11 +1908,22 @@
       "date": "2026-12-13",
       "time": "18:00",
       "artist": "10 Tenorów",
-      "venue": "Hala Stulecia - Sala Audytoryjna",
+      "venue": "Hala Stulecia - Sala Audytoryjna (WCK)",
       "city": "Wrocław",
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/208564/wroclaw/10-tenorow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-13",
+      "time": "18:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe",
+      "venue": "Kościół Ewangelicko-Augsburski św. Krzysztofa",
+      "city": "Wrocław",
+      "city_id": "wroclaw",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228766/wroclaw/chopin-friends-koncerty-fortepianowe",
       "genre": null
     },
     {
@@ -2446,6 +1984,17 @@
     {
       "date": "2026-12-13",
       "time": "19:00",
+      "artist": "Royal Chopin Hall - Queen Classic Concert By Candle Glow",
+      "venue": "Royal Chopin Hall",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/225911/krakow/royal-chopin-hall-queen-classic-concert-by-candle-glow",
+      "genre": null
+    },
+    {
+      "date": "2026-12-13",
+      "time": "19:00",
       "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
       "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
       "city": "Poznań",
@@ -2463,6 +2012,17 @@
       "city_id": "warszawa",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/202971/warszawa/frank-leen-zdanie-bez-kropki-tour-2026",
+      "genre": null
+    },
+    {
+      "date": "2026-12-13",
+      "time": "19:00",
+      "artist": "Koncert Chopinowski Chopin Point Warsaw",
+      "venue": "Stara Galeria ZPAF",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230854/warszawa/koncert-chopinowski-chopin-point-warsaw",
       "genre": null
     },
     {
@@ -2567,17 +2127,6 @@
     {
       "date": "2026-12-13",
       "time": "20:00",
-      "artist": "Chopin Concert By Candle Glow",
-      "venue": "Royal Chopin Hall",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/226002/krakow/chopin-concert-by-candle-glow",
-      "genre": null
-    },
-    {
-      "date": "2026-12-13",
-      "time": "20:00",
       "artist": "Koncert fortepianowy przy świecach: Muzyka z Naruto",
       "venue": "Radio Kraków - studio im. R. Bobrowskiej",
       "city": "Kraków",
@@ -2639,6 +2188,17 @@
       "city_id": "katowice",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/228274/katowice/koncert-w-ciemnosciach-muzyka-filmowa-hans-zimmer-i-inni",
+      "genre": null
+    },
+    {
+      "date": "2026-12-13",
+      "time": "20:30",
+      "artist": "Chopin & Friends Concert By Candle Glow",
+      "venue": "Kościół św. Katarzyny",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/226062/gdansk/chopin-friends-concert-by-candle-glow",
       "genre": null
     },
     {
@@ -2716,6 +2276,17 @@
       "city_id": "krakow",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/230586/krakow/krakowskie-klimaty-jacek-wojcicki-i-beata-rybotycka",
+      "genre": null
+    },
+    {
+      "date": "2026-12-14",
+      "time": "19:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
+      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228777/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
       "genre": null
     },
     {
@@ -2848,6 +2419,28 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/209557/gdansk/mansound-magic-christmas",
+      "genre": null
+    },
+    {
+      "date": "2026-12-15",
+      "time": "19:00",
+      "artist": "ManSound Magic Christmas",
+      "venue": "Filharmonia Bałtycka - Sala Kameralna",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230482/gdansk/mansound-magic-christmas",
+      "genre": null
+    },
+    {
+      "date": "2026-12-15",
+      "time": "19:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
+      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228778/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
       "genre": null
     },
     {
@@ -3013,6 +2606,17 @@
       "city_id": "poznan",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/205064/poznan/dziadek-do-orzechow-klasyka-baletu-w-swiatecznym-wydaniu",
+      "genre": null
+    },
+    {
+      "date": "2026-12-16",
+      "time": "19:00",
+      "artist": "Chopin & Friends - koncerty fortepianowe przy świecach",
+      "venue": "Sala koncertowa w podziemiach Bazyliki św. Józefa",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/228779/poznan/chopin-friends-koncerty-fortepianowe-przy-swiecach",
       "genre": null
     },
     {
@@ -3843,6 +3447,17 @@
     {
       "date": "2026-12-19",
       "time": "19:00",
+      "artist": "angel egg, BAZGROŁKI",
+      "venue": "2Koła",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43564669-angel-egg-at-2kola",
+      "genre": null
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:00",
       "artist": "Golec uOrkiestra",
       "venue": "Arena Ursynów",
       "city": "Warszawa",
@@ -4425,17 +4040,6 @@
     },
     {
       "date": "2026-12-22",
-      "time": "18:00",
-      "artist": "Piosenka jest dobra na wszystko",
-      "venue": "Teatr Cabaret",
-      "city": "Kraków",
-      "city_id": "krakow",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/224876/krakow/piosenka-jest-dobra-na-wszystko",
-      "genre": null
-    },
-    {
-      "date": "2026-12-22",
       "time": "19:00",
       "artist": "Chopin Old Town Gdańsk - piwnica Bazyliki Mariackiej",
       "venue": "Sala pod Bazyliką Mariacką",
@@ -4641,17 +4245,6 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/217426/gdansk/muzyczne-krainy-bajkowy-koncert-dla-dzieci",
-      "genre": null
-    },
-    {
-      "date": "2026-12-26",
-      "time": "17:00",
-      "artist": "TGD - Kolędy świata",
-      "venue": "Sala Ziemi Poznań Congress Center",
-      "city": "Poznań",
-      "city_id": "poznan",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/230067/poznan/tgd-koledy-swiata",
       "genre": null
     },
     {
@@ -5063,6 +4656,17 @@
     },
     {
       "date": "2026-12-29",
+      "time": "18:00",
+      "artist": "Irena Santor",
+      "venue": "Teatr Królewski w Starej Oranżerii",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/229830/warszawa/koledy-z-szuflady-swiateczny-salon-ireny-santor",
+      "genre": null
+    },
+    {
+      "date": "2026-12-29",
       "time": "18:30",
       "artist": "Koncert Chopinowski, Stare Miasto",
       "venue": "Muzeum Archidiecezji Warszawskiej",
@@ -5114,6 +4718,17 @@
       "city_id": "warszawa",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/213064/warszawa/wszystkie-drogi-prowadza-do-rzymu-sanremo-na-bis",
+      "genre": null
+    },
+    {
+      "date": "2026-12-29",
+      "time": "19:00",
+      "artist": "Świąteczny koncert największych włoskich przebojów",
+      "venue": "Teatr Palladium - układ teatralny",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/222991/warszawa/swiateczny-koncert-najwiekszych-wloskich-przebojow",
       "genre": null
     },
     {
@@ -5367,6 +4982,17 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/219536/gdansk/i-like-chopin-kameralny-koncert-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2026-12-31",
+      "time": "20:00",
+      "artist": "Single Party",
+      "venue": "Nowy Harem Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231588/gdynia/single-party",
       "genre": null
     },
     {
@@ -5822,6 +5448,17 @@
     },
     {
       "date": "2027-01-03",
+      "time": "19:30",
+      "artist": "Tatiana Lavrik-Dworecka",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231075/gdynia/tatiana-lavrik-dworecka",
+      "genre": null
+    },
+    {
+      "date": "2027-01-03",
       "time": "20:00",
       "artist": "Chopin Concert By Candle Glow",
       "venue": "Royal Chopin Hall",
@@ -6022,7 +5659,7 @@
       "date": "2027-01-05",
       "time": "19:00",
       "artist": "Golec uOrkiestra",
-      "venue": "Hala Stulecia - Sala Audytoryjna",
+      "venue": "Hala Stulecia - Sala Audytoryjna (WCK)",
       "city": "Wrocław",
       "city_id": "wroclaw",
       "source": "KupBilecik",
@@ -6038,6 +5675,17 @@
       "city_id": "lodz",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/225692/lodz/koledy-pospieszalskich",
+      "genre": null
+    },
+    {
+      "date": "2027-01-05",
+      "time": "19:30",
+      "artist": "Kolęda jest Kobietą",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231076/gdynia/koleda-jest-kobieta",
       "genre": null
     },
     {
@@ -6214,6 +5862,17 @@
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/228662/wroclaw/nowy-ro-c-k-2027-inauguracja",
+      "genre": null
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:30",
+      "artist": "Tribute to Whitesnake",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231077/gdynia/tribute-to-whitesnake",
       "genre": null
     },
     {
@@ -6720,6 +6379,17 @@
       "city_id": "poznan",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/215008/poznan/hanna-banaszak",
+      "genre": null
+    },
+    {
+      "date": "2027-01-10",
+      "time": "18:00",
+      "artist": "Złote przeboje opery i operetki",
+      "venue": "Osiedlowy Dom Kultury \"Pod Lipami\"",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230935/poznan/zlote-przeboje-opery-i-operetki",
       "genre": null
     },
     {
@@ -7242,6 +6912,17 @@
     {
       "date": "2027-01-16",
       "time": "18:00",
+      "artist": "YO FEST 2027",
+      "venue": "Klub Mechanik",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231037/warszawa/yo-fest-2027",
+      "genre": null
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
       "artist": "Hans Zimmer - Muzyka Filmowa Klasycznie przy Świecach",
       "venue": "Hotel Grand",
       "city": "Łódź",
@@ -7363,6 +7044,17 @@
     {
       "date": "2027-01-16",
       "time": "20:00",
+      "artist": "Karnawałowa Potańcówka 70'80'90'",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231132/gdynia/karnawalowa-potancowka-70-80-90",
+      "genre": null
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:00",
       "artist": "ABBA - Mamma Mia! Klasycznie przy świecach",
       "venue": "Hotel Grand",
       "city": "Łódź",
@@ -7457,6 +7149,17 @@
       "city_id": "trojmiasto",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/227323/gdansk/everlight-koncerty-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2027-01-17",
+      "time": "17:00",
+      "artist": "KARNAWAŁ W RYTMIE JAZZU!",
+      "venue": "Oria Magic House",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231148/gdansk/karnawal-w-rytmie-jazzu",
       "genre": null
     },
     {
@@ -8078,6 +7781,17 @@
     {
       "date": "2027-01-22",
       "time": "20:00",
+      "artist": "Karnawałowa Potańcówka 70'80'90'",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231135/gdynia/karnawalowa-potancowka-70-80-90",
+      "genre": null
+    },
+    {
+      "date": "2027-01-22",
+      "time": "20:00",
       "artist": "Agata Ślazyk",
       "venue": "Piwnica pod Baranami",
       "city": "Kraków",
@@ -8210,17 +7924,6 @@
     {
       "date": "2027-01-23",
       "time": "18:00",
-      "artist": "Klenczon - Legenda. Koncert zespołu Piramidy",
-      "venue": "Teatr Scena Współczesna",
-      "city": "Warszawa",
-      "city_id": "warszawa",
-      "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228451/warszawa/klenczon-legenda-koncert-zespolu-piramidy",
-      "genre": null
-    },
-    {
-      "date": "2027-01-23",
-      "time": "18:00",
       "artist": "Hans Zimmer - Muzyka Filmowa Klasycznie przy Świecach",
       "venue": "Hotel Altus Palace - Destigo Hotels",
       "city": "Wrocław",
@@ -8326,6 +8029,17 @@
       "city_id": "lodz",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/159146/lodz/fabularyzowany-koncert-anna-anna",
+      "genre": null
+    },
+    {
+      "date": "2027-01-23",
+      "time": "19:30",
+      "artist": "JO & LAZY FELLOW",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231143/gdynia/jo-lazy-fellow",
       "genre": null
     },
     {
@@ -8704,6 +8418,17 @@
     },
     {
       "date": "2027-01-26",
+      "time": "14:00",
+      "artist": "Epitafium dla Stanisława Soyki",
+      "venue": "Gdański Teatr Szekspirowski",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231586/gdansk/epitafium-dla-stanislawa-soyki",
+      "genre": null
+    },
+    {
+      "date": "2027-01-26",
       "time": "18:00",
       "artist": "Comeback Kid, Haywire, Whispers (TH), Speedway",
       "venue": "Klub Proxima",
@@ -8946,6 +8671,17 @@
     },
     {
       "date": "2027-01-28",
+      "time": "19:30",
+      "artist": "Zdrowa Woda",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231147/gdynia/zdrowa-woda",
+      "genre": null
+    },
+    {
+      "date": "2027-01-28",
       "time": "20:00",
       "artist": "Bryan Bielanski",
       "venue": "Cyrk Pod Zielonym Xiężycem",
@@ -8986,6 +8722,17 @@
       "city_id": "warszawa",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/226976/warszawa/orkiestra-ksiezniczek-noworoczny-koncert-wiedenski",
+      "genre": null
+    },
+    {
+      "date": "2027-01-29",
+      "time": "17:30",
+      "artist": "DOMBROVA PIANO DUO",
+      "venue": "Miejski Dom Kultury Szopienice-Giszowiec Filia nr 2",
+      "city": "Katowice",
+      "city_id": "katowice",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231047/katowice/dombrova-piano-duo",
       "genre": null
     },
     {
@@ -9827,6 +9574,17 @@
     {
       "date": "2027-02-04",
       "time": "19:00",
+      "artist": "Chopinowska Reprezentacja Polski",
+      "venue": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231033/warszawa/chopinowska-reprezentacja-polski",
+      "genre": null
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
       "artist": "Pociąg do klasyki - Podróż dookoła świata",
       "venue": "Scena Relax",
       "city": "Warszawa",
@@ -9899,6 +9657,17 @@
       "city_id": "szczecin",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/191762/szczecin/broadway-i-west-end-przy-swiecach-mistrzowie-musicalu",
+      "genre": null
+    },
+    {
+      "date": "2027-02-05",
+      "time": "17:30",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "Pałac Staszica - Sala Lustrzana",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231015/warszawa/everlight-koncerty-przy-swiecach",
       "genre": null
     },
     {
@@ -9992,6 +9761,17 @@
     {
       "date": "2027-02-05",
       "time": "20:00",
+      "artist": "Karnawałowa Potańcówka 70'80'90'",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231136/gdynia/karnawalowa-potancowka-70-80-90",
+      "genre": null
+    },
+    {
+      "date": "2027-02-05",
+      "time": "20:00",
       "artist": "Night Lovell",
       "venue": "Klub Progresja",
       "city": "Warszawa",
@@ -9999,6 +9779,17 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43438815-night-lovell-at-klub-progresja",
       "genre": "hip-hop, elektroniczna"
+    },
+    {
+      "date": "2027-02-05",
+      "time": "21:00",
+      "artist": "TDJ",
+      "venue": "Jasna 1",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43565180-tdj-at-jasna-1",
+      "genre": null
     },
     {
       "date": "2027-02-05",
@@ -10179,6 +9970,17 @@
     {
       "date": "2027-02-06",
       "time": "20:00",
+      "artist": "Karnawałowa Potańcówka 70'80'90'",
+      "venue": "Blues Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231137/gdynia/karnawalowa-potancowka-70-80-90",
+      "genre": null
+    },
+    {
+      "date": "2027-02-06",
+      "time": "20:00",
       "artist": "Too Many Zooz",
       "venue": "Zaklęte Rewiry",
       "city": "Wrocław",
@@ -10311,12 +10113,12 @@
     {
       "date": "2027-02-07",
       "time": "18:30",
-      "artist": "Koncert Chopinowski w Ciemności",
+      "artist": "Chopin przy Świecach",
       "venue": "Ursynowskie Centrum Kultury \"Alternatywy\"",
       "city": "Warszawa",
       "city_id": "warszawa",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/207931/warszawa/koncert-chopinowski-w-ciemnosci",
+      "url": "https://www.kupbilecik.pl/pl/event/207931/warszawa/chopin-przy-swiecach",
       "genre": null
     },
     {
@@ -11069,6 +10871,39 @@
     },
     {
       "date": "2027-02-14",
+      "time": "09:30",
+      "artist": "Mała Filharmonia: Muzyka z różnych kontynentów (0-3 lat)",
+      "venue": "Dom Harcerza",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230770/gdansk/mala-filharmonia-muzyka-z-roznych-kontynentow-0-3-lat",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "10:45",
+      "artist": "Mała Filharmonia: Muzyka z różnych kontynentów (3-7 lat)",
+      "venue": "Dom Harcerza",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230773/gdansk/mala-filharmonia-muzyka-z-roznych-kontynentow-3-7-lat",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "12:00",
+      "artist": "Mała Filharmonia: Bajkowa Kraina Disney'a (0-8 lat)",
+      "venue": "Dom Harcerza",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230778/gdansk/mala-filharmonia-bajkowa-kraina-disney-a-0-8-lat",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
       "time": "15:00",
       "artist": "Walentynkowy Wieczór w Złotej Pipie",
       "venue": "Restauracja Piwnica pod Złotą Pipą",
@@ -11125,6 +10960,39 @@
     {
       "date": "2027-02-14",
       "time": "17:00",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "Filharmonia Bałtycka - Sala Kameralna",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230908/gdansk/everlight-koncerty-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "17:00",
+      "artist": "Tina Turner Show",
+      "venue": "Sala Koncertowa Portu Gdynia",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230971/gdynia/tina-turner-show",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "17:00",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "Aula Florianka Akademii Muzycznej im. Krzysztofa Pendereckiego",
+      "city": "Kraków",
+      "city_id": "krakow",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230929/krakow/everlight-koncerty-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "17:00",
       "artist": "Koncert Śląskich Gwiazd - Szlagierowo i z Humorem",
       "venue": "Centrum Kongresowo Dydaktyczne UM",
       "city": "Poznań",
@@ -11142,6 +11010,17 @@
       "city_id": "lodz",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/218160/lodz/sviatoslav",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "17:30",
+      "artist": "Koncert przy świecach: Koncert Walentynkowy",
+      "venue": "Europejskie Centrum Solidarności",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230934/gdansk/koncert-przy-swiecach-koncert-walentynkowy",
       "genre": null
     },
     {
@@ -11223,6 +11102,17 @@
     },
     {
       "date": "2027-02-14",
+      "time": "18:00",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "ARTKOMBINAT Scena Monopolis",
+      "city": "Łódź",
+      "city_id": "lodz",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230797/lodz/everlight-koncerty-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
       "time": "19:00",
       "artist": "John Porter",
       "venue": "Oliwski Ratusz Kultury",
@@ -11263,6 +11153,28 @@
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/229310/wroclaw/walentynki-2027-all-you-need-is-love-milosne-hity-filmowe",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "19:00",
+      "artist": "Zawsze tam gdzie Ty - Walentynki z polską piosenką",
+      "venue": "Stary Klasztor",
+      "city": "Wrocław",
+      "city_id": "wroclaw",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231142/wroclaw/zawsze-tam-gdzie-ty-walentynki-z-polska-piosenka",
+      "genre": null
+    },
+    {
+      "date": "2027-02-14",
+      "time": "19:45",
+      "artist": "Koncert przy świecach: Walentynki z Muzyką Filmową: Hans Zimmer i inni",
+      "venue": "Europejskie Centrum Solidarności",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230955/gdansk/koncert-przy-swiecach-walentynki-z-muzyka-filmowa-hans-zimmer-i-inni",
       "genre": null
     },
     {
@@ -11597,6 +11509,17 @@
     },
     {
       "date": "2027-02-19",
+      "time": "20:00",
+      "artist": "Fabularyzowany koncert Anna&Anna",
+      "venue": "Collegium Da Vinci - Aula Artis",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230976/poznan/fabularyzowany-koncert-anna-anna",
+      "genre": null
+    },
+    {
+      "date": "2027-02-19",
       "time": null,
       "artist": "The Black Noodle Project, Anekdoten",
       "venue": "Terminal Kultury Gocław",
@@ -11785,12 +11708,34 @@
     {
       "date": "2027-02-20",
       "time": "20:00",
+      "artist": "Transgresja",
+      "venue": "W Sercu Kolektyw",
+      "city": "Poznań",
+      "city_id": "poznan",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231819/poznan/transgresja",
+      "genre": null
+    },
+    {
+      "date": "2027-02-20",
+      "time": "20:00",
       "artist": "Moyka",
       "venue": "Chmury",
       "city": "Warszawa",
       "city_id": "warszawa",
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43402574-moyka-at-chmury",
+      "genre": null
+    },
+    {
+      "date": "2027-02-20",
+      "time": null,
+      "artist": "Andy Aquarius",
+      "venue": "Klub Mechanik",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43565742-andy-aquarius-at-klub-mechanik",
       "genre": null
     },
     {
@@ -11813,6 +11758,17 @@
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/220280/wroclaw/cztery-pory-roku-antonio-vivaldi-przy-swiecach",
+      "genre": null
+    },
+    {
+      "date": "2027-02-21",
+      "time": "17:00",
+      "artist": "Fabularyzowany koncert Anna&Anna",
+      "venue": "Sala Koncertowa Portu Gdynia",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231007/gdynia/fabularyzowany-koncert-anna-anna",
       "genre": null
     },
     {
@@ -11939,7 +11895,7 @@
     {
       "date": "2027-02-21",
       "time": "20:00",
-      "artist": "Turmion Kätilöt",
+      "artist": "Turmion Kätilöt, Stam1na",
       "venue": "Hydrozagadka",
       "city": "Warszawa",
       "city_id": "warszawa",
@@ -11956,6 +11912,17 @@
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/217150/wroclaw/freddie-mercury-rock-operowo-przy-swiecach-akustycznie",
+      "genre": null
+    },
+    {
+      "date": "2027-02-22",
+      "time": "18:00",
+      "artist": "Piwnica Pod Baranami",
+      "venue": "Teatr Muzyczny - Duża Scena",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231031/gdynia/piwnica-pod-baranami",
       "genre": null
     },
     {
@@ -12203,12 +12170,12 @@
     {
       "date": "2027-02-25",
       "time": "18:00",
-      "artist": "Po Męsku",
+      "artist": "Koncert PO MĘSKU - kobiece przeboje męskim głosem",
       "venue": "Stary Maneż",
       "city": "Gdańsk",
       "city_id": "trojmiasto",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228847/gdansk/po-mesku",
+      "url": "https://www.kupbilecik.pl/pl/event/228847/gdansk/koncert-po-mesku-kobiece-przeboje-meskim-glosem",
       "genre": null
     },
     {
@@ -12346,6 +12313,17 @@
     {
       "date": "2027-02-26",
       "time": "20:00",
+      "artist": "Closterkeller",
+      "venue": "Stary Klasztor",
+      "city": "Wrocław",
+      "city_id": "wroclaw",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231144/wroclaw/closterkeller",
+      "genre": null
+    },
+    {
+      "date": "2027-02-26",
+      "time": "20:00",
       "artist": "Man in the BOX",
       "venue": "Klub Scenografia",
       "city": "Łódź",
@@ -12374,6 +12352,28 @@
       "city_id": "warszawa",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/230148/warszawa/the-greatest-love-the-music-of-whitney-houston",
+      "genre": null
+    },
+    {
+      "date": "2027-02-27",
+      "time": "17:30",
+      "artist": "Wieczór Burleski",
+      "venue": "Nowy Harem Club",
+      "city": "Gdynia",
+      "city_id": "trojmiasto",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/229253/gdynia/wieczor-burleski",
+      "genre": null
+    },
+    {
+      "date": "2027-02-27",
+      "time": "17:30",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "Klub 13 Muz",
+      "city": "Szczecin",
+      "city_id": "szczecin",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231023/szczecin/everlight-koncerty-przy-swiecach",
       "genre": null
     },
     {
@@ -12451,6 +12451,28 @@
       "city_id": "wroclaw",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/225107/wroclaw/dezerter",
+      "genre": null
+    },
+    {
+      "date": "2027-02-27",
+      "time": "19:00",
+      "artist": "Pidzama Porno",
+      "venue": "Klub Wytwórnia",
+      "city": "Łódź",
+      "city_id": "lodz",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43563856-pidzama-porno-at-klub-wytwornia",
+      "genre": "rock"
+    },
+    {
+      "date": "2027-02-27",
+      "time": "19:30",
+      "artist": "Golec uOrkiestra",
+      "venue": "COS Torwar",
+      "city": "Warszawa",
+      "city_id": "warszawa",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/230728/warszawa/golec-uorkiestra",
       "genre": null
     },
     {
@@ -12539,6 +12561,17 @@
       "city_id": "poznan",
       "source": "KupBilecik",
       "url": "https://www.kupbilecik.pl/pl/event/191550/poznan/koncert-karnawalowy-od-straussow-po-broadway-i-rio",
+      "genre": null
+    },
+    {
+      "date": "2027-02-28",
+      "time": "17:00",
+      "artist": "Everlight: Koncerty przy świecach",
+      "venue": "Scena Gliwicka 120",
+      "city": "Katowice",
+      "city_id": "katowice",
+      "source": "KupBilecik",
+      "url": "https://www.kupbilecik.pl/pl/event/231039/katowice/everlight-koncerty-przy-swiecach",
       "genre": null
     },
     {
@@ -12731,12 +12764,12 @@
     {
       "date": "2027-03-04",
       "time": "17:30",
-      "artist": "Po Męsku",
+      "artist": "Koncert PO MĘSKU - kobiece przeboje męskim głosem",
       "venue": "Impart Centrum",
       "city": "Wrocław",
       "city_id": "wroclaw",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228860/wroclaw/po-mesku",
+      "url": "https://www.kupbilecik.pl/pl/event/228860/wroclaw/koncert-po-mesku-kobiece-przeboje-meskim-glosem",
       "genre": null
     },
     {
@@ -13776,12 +13809,12 @@
     {
       "date": "2027-03-13",
       "time": "16:00",
-      "artist": "Po Męsku",
+      "artist": "Koncert PO MĘSKU - kobiece przeboje męskim głosem",
       "venue": "Sala Koncertowa Portu Gdynia",
       "city": "Gdynia",
       "city_id": "trojmiasto",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/229182/gdynia/po-mesku",
+      "url": "https://www.kupbilecik.pl/pl/event/229182/gdynia/koncert-po-mesku-kobiece-przeboje-meskim-glosem",
       "genre": null
     },
     {
@@ -14491,12 +14524,12 @@
     {
       "date": "2027-03-21",
       "time": "16:00",
-      "artist": "Po Męsku",
+      "artist": "Koncert PO MĘSKU - kobiece przeboje męskim głosem",
       "venue": "Scena Relax",
       "city": "Warszawa",
       "city_id": "warszawa",
       "source": "KupBilecik",
-      "url": "https://www.kupbilecik.pl/pl/event/228873/warszawa/po-mesku",
+      "url": "https://www.kupbilecik.pl/pl/event/228873/warszawa/koncert-po-mesku-kobiece-przeboje-meskim-glosem",
       "genre": null
     },
     {
@@ -14740,6 +14773,17 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43068827-rush-at-tauron-arena",
       "genre": "metal, rock, folk / blues, indie / alternative"
+    },
+    {
+      "date": "2027-03-28",
+      "time": null,
+      "artist": "Actus Humanus, Les Arts Florissants, William Christie, The Tallis Scholars, Peter Phillips, Accademia Bizantina, Ottavio Dantone, Huelgas Ensemble, Paul Van Nevel",
+      "venue": "Różne Lokalizacje",
+      "city": "Gdańsk",
+      "city_id": "trojmiasto",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43566414-actus-humanus-at-rozne-lokalizacje",
+      "genre": "klasyka"
     },
     {
       "date": "2027-03-30",
